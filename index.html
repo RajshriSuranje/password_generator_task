@@ -1,0 +1,176 @@
+<html>
+<head>
+	<title>Password Generator App</title>
+<style>
+  * {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 20px;
+  }
+
+  body {
+    background-color: #121212;
+    color: #e0e0e0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+  }
+
+  h1 {
+    color: #ba68c8;
+    margin-bottom: 30px;
+    font-size: 2.2em;
+    letter-spacing: 1px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+  }
+
+  form {
+    background: linear-gradient(145deg, #1e1e1e, #2c2c2c);
+    padding: 35px;
+    border-radius: 18px;
+    border: 1px solid #ba68c8;
+    box-shadow: 0 8px 24px rgba(186, 104, 200, 0.2);
+    width: 400px;
+    transition: all 0.3s ease;
+  }
+
+  input[type="number"] {
+    width: 100%;
+    padding: 12px;
+    background-color: #1c1c1c;
+    border: 1px solid #ba68c8;
+    border-radius: 10px;
+    color: #fff;
+    transition: border 0.3s, box-shadow 0.3s;
+  }
+
+  input[type="number"]:focus {
+    outline: none;
+    border-color: #ce93d8;
+    box-shadow: 0 0 8px #ce93d8;
+  }
+
+  input[type="checkbox"] {
+    transform: scale(1.2);
+    margin-right: 12px;
+    accent-color: #ba68c8;
+  }
+
+  .option {
+    margin-bottom: 8px;
+    font-size: 17px;
+  }
+
+  input[type="submit"] {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(to right, #ab47bc, #8e24aa);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 18px;
+    transition: background 0.3s ease;
+    margin-top: 20px;
+  }
+
+  input[type="submit"]:hover {
+    background: linear-gradient(to right, #8e24aa, #6a1b9a);
+  }
+
+  #msg {
+    margin-top: 30px;
+    font-size: 22px;
+    word-break: break-word;
+    color: #e1bee7;
+    background-color: #1e1e1e;
+    padding: 12px 18px;
+    border-radius: 10px;
+    border: 1px solid #ba68c8;
+    max-width: 400px;
+    box-shadow: 0 4px 12px rgba(186, 104, 200, 0.15);
+  }
+</style>
+
+</head>
+
+<body>
+
+	<h1>Password Generator App</h1>
+	<form onsubmit="show(event)">
+
+	<input type="number" id="len" placeholder="Enter length of Password" />
+<br/><br/>
+	<input type="checkbox" id="uc" /> Upper Case
+<br/><br/>
+	<input type="checkbox" id="di" /> Digits
+<br/><br/>
+	<input type="checkbox" id="sc" /> Special Character
+<br/><br/>
+	<input type="submit" value="Generate a Password" />
+
+	</form>
+<h2 id="msg" ></h2>
+
+<script>
+	function show(event){
+	event.preventDefault();
+	let len =document.getElementById("len");
+	let uc =document.getElementById("uc");
+	let di =document.getElementById("di");
+	let sc =document.getElementById("sc");
+	let msg= document.getElementById("msg");
+	
+
+	if(len.value===""){
+	alert("Length can not be empty");
+	msg.innerHTML="";
+	len.focus();
+	return ;
+	}
+	
+	let le = parseInt(len.value);
+
+	if(le<6 || le>12){
+	alert("length of Password should min 6 and Max 12");
+	len.value="";
+	msg.innerHTML ="";
+	len.focus();
+	return;
+	}
+
+	let text ="abcdefghijklmnopqrstuvwxyz";
+	if(uc.checked)
+	text= text + "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+	if(di.checked)
+	text = text + "1234567890";
+	if(sc.checked)
+	text = text + "!@#$%^&*()";
+
+	let pw ="";
+	
+	if(uc.checked)
+	pw = pw + "ABCDEFGHIJKLMNOPQRSTUVWXYZ".charAt(Math.floor(Math.random()*26));
+	if(di.checked)
+	pw = pw+ "1234567890".charAt(Math.floor(Math.random()*10));
+	if(sc.checked)
+	pw = pw+ "!@#$%^&*()".charAt(Math.floor(Math.random()*10));
+	
+	pw = pw + "abcdefghijklmnopqrstuvwxyz".charAt(Math.floor(Math.random()*26));
+	
+	while(pw.length<le){
+	let r = Math.floor(Math.random()*text.length);
+	pw = pw+ text.charAt(r);
+
+}
+	msg.innerHTML = pw;
+}
+
+</script>
+
+</body>
+</html>
